@@ -1,0 +1,14 @@
+HTTP/2 404 
+cache-control: public, max-age=0, must-revalidate
+content-type: text/plain; charset=utf-8
+date: Tue, 22 Dec 2026 06:47:17 GMT
+permissions-policy: camera=(), microphone=(), geolocation=()
+referrer-policy: strict-origin-when-cross-origin
+server: Vercel
+strict-transport-security: max-age=63072000; includeSubDomains; preload
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-vercel-error: NOT_FOUND
+x-vercel-id: pdx1::9r7hp-1797922037071-480c54d0838e
+content-length: 79
+

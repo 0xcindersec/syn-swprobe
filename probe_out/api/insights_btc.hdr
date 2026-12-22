@@ -1,0 +1,16 @@
+HTTP/2 200 
+age: 0
+cache-control: no-store
+content-type: application/json; charset=utf-8
+date: Tue, 22 Dec 2026 06:47:13 GMT
+etag: W/"1f-MZnQuxTt5ofhJFKfSHF6aoqko3Q"
+permissions-policy: camera=(), microphone=(), geolocation=()
+referrer-policy: strict-origin-when-cross-origin
+server: Vercel
+strict-transport-security: max-age=63072000; includeSubDomains; preload
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-vercel-cache: MISS
+x-vercel-id: pdx1::iad1::9r7hp-1797922033124-01469dda2732
+content-length: 31
+

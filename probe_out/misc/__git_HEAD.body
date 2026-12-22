@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" style="background-color: #000000; color-scheme: dark;">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#000000" />
+    
+    <!-- Primary Meta Tags -->
+    <title>Synthetix Exchange – Perps on Mainnet</title>
+    <meta name="title" content="Synthetix Exchange – Perps on Mainnet" />
+    <meta name="description" content="Onchain custody. Offchain performance. Perpetual futures that don't make you choose between security and speed." />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://exchange.synthetix.io/" />
+    <meta property="og:title" content="Synthetix Exchange – Perps on Mainnet" />
+    <meta property="og:description" content="Onchain custody. Offchain performance. Perpetual futures that don't make you choose between security and speed." />
+    <meta property="og:image" content="https://exchange.synthetix.io/social-preview.jpg" />
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://exchange.synthetix.io/" />
+    <meta name="twitter:title" content="Synthetix Exchange – Perps on Mainnet" />
+    <meta name="twitter:description" content="Onchain custody. Offchain performance. Perpetual futures that don't make you choose between security and speed." />
+    <meta name="twitter:image" content="https://exchange.synthetix.io/social-preview.jpg" />
+    
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon/apple-icon.png" />
+    <script type="module" crossorigin src="/assets/index-CtULfiAR.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/viem-vendor-EmPkTkCN.js">
+  </head>
+
+  <body>
+    <div id="app"></div>
+
+    <!-- Global error handler for chunk loading failures -->
+    <script>
+      (function () {
+        const STORAGE_KEY = 'chunkReloadState';
+        const MAX_RELOADS = 2; // Prevent infinite loops: at most 2 auto-reloads
+        const WINDOW_MS = 5 * 60 * 1000; // Count attempts within 5 minutes
+        const BASE_BACKOFF_MS = 1000; // Exponential backoff base
+
+        function readState() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return null;
+            return JSON.parse(raw);
+          } catch (e) {
+            return null;
+          }
+        }
+
+        function writeState(state) {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          } catch (e) {
+            /* empty */
+          }
+        }
+
+        function resetState() {
+          try {
+            localStorage.removeItem(STORAGE_KEY);
+          } catch (e) {
+            /* empty */
+          }
+        }
+
+        // If the page finishes loading successfully, clear any stale retry state
+        window.addEventListener('load', function () {
+          resetState();
+        });
+
+        function scheduleReloadWithBackoff(attempt) {
+          // Exponential backoff with a small cap
+          const delay = Math.min(BASE_BACKOFF_MS * Math.pow(2, Math.max(0, attempt - 1)), 10000);
+          setTimeout(function () {
+            // Add cache-busting param to force a fresh index.html fetch
+            try {
+              const url = new URL(window.location.href);
+              url.searchParams.set('_cb', String(Date.now()));
+              window.location.replace(url.toString());
+            } catch (e) {
+              window.location.reload();
+            }
+          }, delay);
+        }
+
+        window.addEventListener('error', function (event) {
+          // Check if it's a script loading error (event.target is a script tag)
+          const isScriptError = event.target && event.target.tagName === 'SCRIPT';
+          const scriptSrc = isScriptError ? event.target.src : '';
+
+          const isChunkError =
+            // Runtime errors with specific messages
+            (event.message && (
+              event.message.includes('Failed to fetch dynamically imported module') ||
+              event.message.includes('error loading dynamically imported module') ||
+              event.message.includes('Importing a module script failed')
+            )) &&
+            // Script file errors
+            ((event.filename && event.filename.includes('/assets/')) ||
+            // Script tag loading errors
+            (isScriptError && scriptSrc && scriptSrc.includes('/assets/')));
+
+          if (!isChunkError) return;
+
+          console.error('[Chunk Error] Detected chunk loading failure:', event);
+
+          const now = Date.now();
+          const current = readState();
+
+          if (!current || (current && (now - (current.lastTs || 0)) > WINDOW_MS)) {
+            // Start a new window
+            const next = { attempts: 1, lastTs: now };
+            writeState(next);
+            scheduleReloadWithBackoff(next.attempts);
+            return;
+          }
+
+          const attempts = Number(current.attempts || 0) + 1;
+          const next = { attempts, lastTs: now };
+          writeState(next);
+
+          if (attempts <= MAX_RELOADS) {
+            scheduleReloadWithBackoff(attempts);
+          } else {
+            console.warn('[Chunk Error] Auto-reload attempts exceeded.');
+          }
+        }, true);
+      })();
+    </script>
+
+  </body>
+</html>

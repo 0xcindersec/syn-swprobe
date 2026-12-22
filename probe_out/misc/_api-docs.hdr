@@ -1,0 +1,19 @@
+HTTP/2 200 
+access-control-allow-origin: *
+age: 108274
+cache-control: public, max-age=0, must-revalidate
+content-disposition: inline; filename="index.html"
+content-encoding: br
+content-type: text/html; charset=utf-8
+date: Tue, 22 Dec 2026 06:47:16 GMT
+etag: W/"83eedeaa3af2cfad9641026100f9eb94"
+last-modified: Mon, 21 Dec 2026 00:42:42 GMT
+permissions-policy: camera=(), microphone=(), geolocation=()
+referrer-policy: strict-origin-when-cross-origin
+server: Vercel
+strict-transport-security: max-age=63072000; includeSubDomains; preload
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-vercel-cache: HIT
+x-vercel-id: pdx1::897qm-1797922036492-8d7a90ad595c
+

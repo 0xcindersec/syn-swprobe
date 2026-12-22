@@ -1,0 +1,20 @@
+HTTP/2 200 
+accept-ranges: bytes
+access-control-allow-origin: *
+age: 0
+cache-control: public, max-age=0, must-revalidate
+content-disposition: inline; filename="snx-3d.png"
+content-type: image/png
+date: Tue, 22 Dec 2026 06:47:16 GMT
+etag: "1f4ac4b067626511e13fc8f5af6efc8b"
+last-modified: Tue, 22 Dec 2026 06:47:16 GMT
+permissions-policy: camera=(), microphone=(), geolocation=()
+referrer-policy: strict-origin-when-cross-origin
+server: Vercel
+strict-transport-security: max-age=63072000; includeSubDomains; preload
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-vercel-cache: MISS
+x-vercel-id: pdx1::jkqlk-1797922036657-2a018e72873a
+content-length: 159578
+
